@@ -1,0 +1,73 @@
+.sc-lab {
+    width: 100%;
+    min-width: 0;
+    color: #e8ebee;
+    display: grid;
+    align-content: center;
+    gap: clamp(9px, 1.4vh, 18px);
+}
+.sc-diagram {
+    display: block;
+    width: 100%;
+    max-height: 39vh;
+    min-height: 100px;
+    background: #141820;
+    border-block: 1px solid #323844;
+}
+.sc-diagram text {font: 16px system-ui, sans-serif}
+.sc-diagram text:not([fill]) {fill: #e5e9f0}
+.sc-caveat {color:#b4bdc8;font-size:clamp(12px,.95vw,16px)}
+.sc-diagram .sc-muted {fill: #adb7c5}
+.sc-options, .sc-controls, .sc-metrics, .sc-filter-key, .sc-process {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+.sc-options {gap: 4px}
+.sc-lab button {
+    background: #1d222b;
+    border: 1px solid #3c4653;
+    color: #dce1ea;
+    font: inherit;
+    font-size: clamp(13px, 1vw, 17px);
+    padding: .5em .8em;
+    cursor: pointer;
+    border-radius: 3px;
+}
+.sc-lab button:hover {border-color: #b7c8d6}
+.sc-lab button[aria-pressed=true] {
+    color: #ffe4c5;
+    border-color: #d49a67;
+    background: #312820;
+}
+.sc-slider {flex: 1 1 150px; min-width: 0; color: #c4cbd3; font-size: clamp(13px,1vw,17px)}
+.sc-slider span {display:flex; justify-content:space-between; gap: .5em}
+.sc-slider output {color: #faf4ec; font-variant-numeric:tabular-nums}
+.sc-slider input {width:100%; margin:.5em 0; accent-color:#f6ad70; cursor:pointer}
+.sc-metrics {align-items: start; border-top: 1px solid #37404c; padding-top:.55em; gap: 10px clamp(15px,2.4vw,36px)}
+.sc-metrics small, .sc-metrics strong {display:block}
+.sc-metrics small, .sc-bayer figcaption {color:#b4bdc8; font: 13px/1.35 system-ui,sans-serif}
+.sc-metrics strong {font:500 clamp(15px,1.3vw,23px)/1.4 system-ui,sans-serif; font-variant-numeric:tabular-nums}
+.sc-appear {animation:sc-reveal .3s ease-out both}
+.sc-hole {animation:sc-hole 1.7s ease-out both}
+.sc-electron {animation:sc-electron 1.7s ease-out both}
+.sc-promote {animation:sc-promote .65s .55s ease-out both}
+.sc-photon-pulse {animation:sc-photon-pulse 1.05s ease-out both}
+@keyframes sc-reveal {from{opacity:.3;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@keyframes sc-hole {0%{opacity:0;transform:translateX(165px)}15%{opacity:1;transform:translateX(165px)}100%{transform:translateX(0)}}
+@keyframes sc-electron {0%{opacity:0;transform:translateX(-165px)}15%{opacity:1;transform:translateX(-165px)}100%{transform:translateX(0)}}
+@keyframes sc-promote {from{transform:translateY(87px)}to{transform:translateY(0)}}
+@keyframes sc-photon-pulse {0%{opacity:0;transform:translateX(-48px)}25%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateX(42px)}}
+@media(prefers-reduced-motion:reduce){.sc-lab *{animation:none!important}}
+.sc-bayer {display:grid;grid-template-columns:1.75fr 1fr;gap:14px;align-items:center}
+.sc-bayer figure {margin:0;min-width:0}
+.sc-bayer canvas {display:block;width:100%;image-rendering:pixelated}
+.sc-main-frame,.sc-detail-frame {position:relative}
+.sc-crop {position:absolute;width:6.25%;height:10%;left:46.875%;top:45%;outline:1px solid white;box-shadow:0 0 0 2px #141619}
+.sc-detail-frame::after {content:"";position:absolute;inset:0;background-image:linear-gradient(to right,#a9b3bb70 1px,transparent 1px),linear-gradient(to bottom,#a9b3bb70 1px,transparent 1px);background-size:12.5% 12.5%}
+.sc-bayer figcaption {margin-top:7px}
+.sc-quartet {width:24px;height:24px;display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.sc-filter-key,.sc-process {font-size:clamp(13px,1.1vw,16px);color:#bac2ca}
+.sc-process {gap:6px;color:#dce1e8}
+.sc-process b {font-weight:normal;margin-right:6px;color:#f6ad70}
