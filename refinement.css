@@ -1,0 +1,94 @@
+/* Jerarquía y proporciones del diseño monocromo. */
+.app {color:#292929;padding-inline:clamp(20px,3vw,60px)}
+.app header {height:40px}
+.headerTools {gap:8px}
+.headerTools button {opacity:.55;transition:opacity .2s,background .2s}
+.headerTools button:hover {opacity:1;background:#f3f3f3}
+.sheetHead h2 {display:flex;align-items:baseline;gap:14px;font-size:clamp(28px,2.7vw,50px);letter-spacing:-.04em;margin:0 0 16px;line-height:1.12}
+.chapterNumber {font-size:1.35em;letter-spacing:-.07em;font-variant-numeric:lining-nums;color:#777}
+.sheetSubject {font-size:clamp(16px,1.25vw,23px);font-weight:450;line-height:1.4;gap:22px}
+.sheetSubject::before,.sheetSubject::after {height:1px;background:#888;min-width:24px}
+.lesson {column-gap:clamp(24px,4vw,70px)}
+.app:not(.clean) .lesson {grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);grid-template-rows:auto 1fr auto;padding:10px 0 26px;row-gap:clamp(20px,3vh,32px)}
+.app:not(.clean) .lessonNarrative {grid-column:1;grid-row:2}
+.app:not(.clean) .lesson .simulation {grid-row:2}
+.app:not(.clean) .lessonMeta {grid-row:3}
+.formula {border-top:0;border-left:2px solid #bcbcbc;padding:10px 0 10px 22px;margin:0;font-size:clamp(17px,1.5vw,25px);line-height:1.9;color:#333}
+.formula .katex {font-size:1em}
+.simulation {width:100%;margin-inline:auto}
+.lessonNarrative:not(:has(.formula)) + .simulation {width:min(100%,1120px)}
+.op-lab,.sc-lab,.rn-module {gap:clamp(14px,2vh,22px)}
+.op-controls,.sc-metrics,.rn-readouts {border-color:#d3d3d3;padding-top:14px}
+.op-readouts strong,.sc-metrics strong,.rn-readouts strong {font-weight:500;letter-spacing:-.04em;font-size:clamp(19px,1.65vw,29px)}
+.op-readouts small,.sc-metrics small,.rn-readouts small {color:#666;line-height:1.5}
+.sc-diagram {background:white;border-color:#e4e4e4}
+.sc-lab button,.rn-module button,.partList button,.anatomyFoot button {background:white;border:1px solid #bcbcbc;border-radius:0;padding:8px 13px;transition:background .18s,color .18s,border-color .18s}
+.sc-lab button:hover,.rn-module button:hover,.partList button:hover,.anatomyFoot button:hover {background:#f1f1f1;border-color:#555}
+.sc-lab button[aria-pressed=true],.partList button[aria-pressed=true] {background:#282828;color:white;border-color:#282828}
+.lessonMeta {gap:24px;font-size:12px;opacity:.7}
+.lessonMeta button {text-decoration:none;padding:6px 0;border-bottom:1px solid #bbb}
+.partList {justify-content:center;gap:8px}
+.partDetail {text-align:center;line-height:1.65;padding:16px 0;min-height:62px}
+.anatomy svg {max-height:40vh;margin:18px auto}
+.anatomyFoot {border-top:1px solid #ddd;padding-top:12px}
+.cover {grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4%}
+.coverCopy {text-align:left;align-items:flex-start;width:100%}
+.cover h1 {font-size:clamp(48px,5.6vw,100px);font-weight:650;letter-spacing:-.065em;line-height:1.05;margin-bottom:22px}
+.cover h1 small {font-size:.36em;font-style:italic;letter-spacing:-.02em;line-height:1.45;margin-bottom:14px}
+.cover .subtitle {font-size:clamp(17px,1.5vw,27px);letter-spacing:-.02em;line-height:1.5;color:#666}
+.cover .author {font-size:clamp(12px,.95vw,17px);margin-top:32px;justify-content:flex-start;gap:15px}
+.cover .author::before {display:none}
+.cover .author::after {height:1px;max-width:90px;background:#999}
+.cover .primary {border-radius:0;padding:14px 20px;font-weight:500;font-size:13px;margin-top:24px;letter-spacing:.01em}
+.heroFigure {width:100%;padding:12px}
+.greekWord {font-size:clamp(64px,9vw,150px);gap:clamp(25px,4vw,65px);letter-spacing:-.035em;padding-block:5vh}
+.greekWord i {font-size:.4em;font-weight:300;color:#aaa}
+.conclusions {grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;width:100%}
+.conclusions>div {display:flex;flex-direction:column;align-items:flex-start;border-bottom:0;border-top:1px solid #aaa;padding:24px 0;gap:24px}
+.conclusions i {font-family:'Bodoni Moda',Georgia,serif;font-size:clamp(65px,8vw,130px);font-weight:400;line-height:1.1}
+.conclusions strong {font-size:clamp(17px,1.5vw,26px);font-weight:500;letter-spacing:-.035em}
+.sources {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;row-gap:8px}
+.sources a {padding:20px 0;gap:10px;border-color:#ddd;line-height:1.5}
+.sources a strong {font-size:clamp(18px,1.6vw,26px);font-weight:500;letter-spacing:-.025em}
+.sources a span {font-size:clamp(12px,.95vw,16px);color:#666}
+.arrows button {border-color:#ccc;width:40px;height:36px;transition:background .18s}
+.arrows button:hover:not(:disabled) {background:#292929;color:white;border-color:#292929}
+.location strong {font-size:15px;font-weight:500}
+.location small {color:#888;font-size:11px}
+.footrow {padding-top:12px}
+.photoSpecs {margin-bottom:18px;color:#666;font-size:clamp(11px,.9vw,15px)}
+.photoPair {gap:24px}
+.photoPair figure>span,.rn-experiment .rn-photo>span {font-size:clamp(12px,1vw,17px);padding:8px 12px}
+.app:not(.clean) .lesson:has(.experimentPhotos,.rn-experiment) {grid-template-columns:minmax(0,1fr)}
+.app:not(.clean) .lesson:has(.rn-experiment) {grid-template-rows:auto auto 1fr auto}
+.app:not(.clean) .lesson:has(.rn-experiment) .simulation {grid-row:3}
+.app:not(.clean) .lesson:has(.rn-experiment) .formula {border:0;padding:0;font-size:22px}
+.rn-experiment {font-size:clamp(13px,1vw,18px);gap:8px}
+.app:not(.clean) .lesson:has(.rn-experiment) {row-gap:12px}
+.rn-experiment .rn-prompt {font-weight:450;text-align:center;color:#555}
+.rn-experiment .rn-zoom {justify-content:center;gap:18px}
+.rn-experiment>figure svg {max-height:13vh}
+.app.clean .sheetHead h2 {font-size:clamp(28px,4.2vh,52px);margin-bottom:16px;line-height:1.12}
+.app.clean .sheetSubject {font-size:clamp(16px,2.4vh,26px)}
+.app.clean .lesson {padding-top:clamp(16px,2.6vh,28px)}
+.app.clean .exitClean {font-size:11px;background:white;color:#777;opacity:0;transition:opacity .2s}
+.app.clean .exitClean:hover,.app.clean .exitClean:focus-visible {opacity:1}
+@media(max-width:800px){
+ .app:not(.clean) .lesson {grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;row-gap:20px}
+ .app:not(.clean) .lesson .simulation {grid-column:1;grid-row:3}
+ .app:not(.clean) .lessonMeta {grid-column:1;grid-row:4}
+ .formula {border-left:0;border-bottom:1px solid #ddd;text-align:center;padding:8px;font-size:18px}
+ .sheetHead h2 {gap:10px;font-size:clamp(24px,4.5vw,36px)}
+ .sheetSubject {gap:12px;font-size:15px}
+ .conclusions {gap:20px}
+ .sources {column-gap:24px}
+}
+@media(max-width:620px){
+ .cover {grid-template-columns:1fr;gap:26px}
+ .coverCopy {text-align:center;align-items:center}
+ .cover .author {justify-content:center}
+ .cover .author::after {display:none}
+ .sources {grid-template-columns:1fr}
+ .photoPair {gap:16px}
+ .partList button {font-size:11px;padding:7px}
+}
