@@ -104,11 +104,11 @@ function Experiment() {
 
     return <div className="rn-module rn-experiment">
         <div className="results"><section><h3>Diámetro de Airy a 550 nm</h3>
-{[4,11,16].map(n=><div key={n}>f/{n}<b>{format(airyDiameterUm(550,n),2)} µm</b></div>)}
-<p>De f/4 a f/11, el diámetro aumenta un 175 %.</p></section>
+{[4,16].map(n=><div key={n}>f/{n}<b>{format(airyDiameterUm(550,n),2)} µm · {format(airyDiameterUm(550,n)/6,2)} px</b></div>)}
+<p>De f/4 a f/16, el diámetro aumenta un 300 %.</p></section>
 <section><h3>Contraste en los JPEG</h3>
 {[[4,132.2864,8.3472],[16,122.2032,7.9424]].map(([n,l,d])=><div key={n}>f/{n} <small>Máx. {format(l,2)} mín. {format(d,2)}</small><b>{format(100*(l-d)/(l+d),2)} %</b></div>)}
-<p>Diferencia de 0,33 puntos. Falta la toma a f/11 para comprobar la predicción.</p></section></div>
+<p>El contraste de la «Ó» baja 0,33 puntos porcentuales.</p></section></div>
 <div className="rn-pair">{records.map(photo => <figure key={photo.key}>
             <div className="rn-photo" role="img" aria-label={photo.alt} style={{ backgroundImage: `url("${photo.image}")`, backgroundSize: zoom ? "200%" : "contain", backgroundPosition: zoom ? `${cx}% ${cy}%` : "center" }}>
                 <span>{photo.time}</span>

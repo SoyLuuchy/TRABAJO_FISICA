@@ -29,8 +29,8 @@ function Icon({type,size=20}:{type:Glyph,size?:number}){
  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{paths[type]}</svg>
 }
 function Conclusions(){return <div className="conclusions">{[
- ['λ','Nitidez','Al cerrar de f/4 a f/11, el diámetro del disco de Airy se multiplica por 2,75.'],
- ['hν','Detección','Un fotón de 550 nm aporta 2,25 eV. Puede liberar un electrón en el silicio.'],
+ ['λ','Nitidez','De f/4 a f/16, el diámetro teórico se cuadruplica. El contraste baja 0,33 puntos.'],
+ ['hν','Detección','La luz genera cargas en el silicio. El campo eléctrico las separa.'],
  ['√N','Ruido','Con cuatro veces más electrones, el ruido fotónico relativo se reduce a la mitad.']
 ].map(([a,b,c])=><div key={a}><i>{a}</i><strong>{b}</strong><p>{c}</p></div>)}</div>}
 const pad=(n:number)=>String(n).padStart(2,'0')
