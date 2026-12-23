@@ -98,27 +98,27 @@ function Experiment() {
     const [cx, setX] = useState(50);
     const [cy, setY] = useState(50);
     const records = [
-        { image: fastPhoto, time: "1/1000 s", alt: "Primera fotografía experimental", key: "fast" },
-        { image: slowPhoto, time: "1/30 s", alt: "Segunda fotografía experimental", key: "slow" },
+        { image: fastPhoto, time: "f/4 · 1/100 s", alt: "Primera fotografía experimental", key: "fast" },
+        { image: slowPhoto, time: "f/16 · 1/15 s", alt: "Segunda fotografía experimental", key: "slow" },
     ];
 
     return <div className="rn-module rn-experiment">
-        <div className="rn-prompt">Canon EOS R6 Mark II · EF 24–105 mm f/4L IS USM · ISO 100 · 24 mm · f/8</div>
-        <div className="rn-pair">{records.map(photo => <figure key={photo.key}>
+        <div className="results"><section><h3>Diámetro de Airy a 550 nm</h3>
+{[4,11,16].map(n=><div key={n}>f/{n}<b>{format(airyDiameterUm(550,n),2)} µm</b></div>)}
+<p>De f/4 a f/11, el diámetro aumenta un 175 %.</p></section>
+<section><h3>Contraste en los JPEG</h3>
+{[[4,132.2864,8.3472],[16,122.2032,7.9424]].map(([n,l,d])=><div key={n}>f/{n} <small>Máx. {format(l,2)} mín. {format(d,2)}</small><b>{format(100*(l-d)/(l+d),2)} %</b></div>)}
+<p>Diferencia de 0,33 puntos. Falta la toma a f/11 para comprobar la predicción.</p></section></div>
+<div className="rn-pair">{records.map(photo => <figure key={photo.key}>
             <div className="rn-photo" role="img" aria-label={photo.alt} style={{ backgroundImage: `url("${photo.image}")`, backgroundSize: zoom ? "200%" : "contain", backgroundPosition: zoom ? `${cx}% ${cy}%` : "center" }}>
                 <span>{photo.time}</span>
             </div>
         </figure>)}</div>
-        <div className="rn-zoom"><button aria-pressed={zoom} onClick={() => setZoom(v => !v)}>{zoom ? "Ver encuadre completo" : "Ampliar ambas al 100 %"}</button>{zoom && <>
+        <div className="rn-zoom"><button aria-pressed={zoom} onClick={() => setZoom(v => !v)}>{zoom ? "Ver encuadre completo" : "Ampliar ambas ×2"}</button>{zoom && <>
             <label>X <input aria-label="Posición horizontal compartida" type="range" value={cx} onChange={e => setX(+e.target.value)}/></label>
             <label>Y <input aria-label="Posición vertical compartida" type="range" value={cy} onChange={e => setY(+e.target.value)}/></label>
         </>}</div>
-        <div className="rn-prompt">Predicción a f/8 y 550 nm: disco de Airy de {format(airyDiameterUm(550, 8), 2)} µm · contraste medido pendiente</div>
-        <figure>
-            <DiameterGraph wavelength={550} aperture={8}/>
-
-        </figure>
-    </div>;
+            </div>;
 }
 
 export default function Ruido({ id }: { id: string }) {

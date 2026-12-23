@@ -36,12 +36,9 @@ La compilación comprueba los tipos con TypeScript. Para servir el resultado por
 - **Sensor.** Modelo esquemático de fotodiodo de silicio a temperatura ambiente. El umbral energético describe la posibilidad de una transición. La eficiencia cuántica y el muestreo binomial describen cuántos electrones se recogen. La ganancia del circuito y el ADC son ilustrativos.
 - **Imagen.** Una fotografía de Eileen Collins (NASA, distribuida como `astronaut` por scikit-image) sirve como referencia visual para exposición y Bayer. La demostración extrae un único canal RGGB por posición y reconstruye los restantes por interpolación bilineal en luz lineal. [Imagen de referencia y procedencia](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut).
 - **Ruido.** La superficie y el histograma proceden de las mismas muestras de Poisson. La comparación conserva el brillo medio. La demostración ISO usa una exposición fija y una ganancia ideal. Sus constantes son didácticas.
-- **Fotos aportadas.** Las diapositivas 7.1 y 7.2 muestran las dos tomas monocromas del experimento con sus datos EXIF: Canon EOS R6 Mark II, EF 24–105 mm f/4L IS USM, ISO 100, 24 mm, f/8 y 1/1000 s o 1/30 s. Como ambas son f/8, la serie con distintas aperturas sigue pendiente.
-- **Experimento.** En 7.1 se presenta el montaje previsto y el diámetro teórico de Airy al variar la apertura. En 7.2 puedes cargar fotografías reales JPEG, PNG o WebP, elegir dos aperturas y comparar el detalle al 100 %. Los resultados experimentales siguen pendientes; no se generan mediciones automáticamente.
 
 ### Control numérico de la difracción
 
-Con luz de 550 nm y un paso de píxel aproximado de 6 µm, el diámetro hasta el primer mínimo se obtiene con `2,44 × 0,550 µm × N`. Los valores redondeados son 2,42 µm a f/1,8, 5,37 µm a f/4, 10,74 µm a f/8, 21,47 µm a f/16 y 29,52 µm a f/22. Representan predicciones para una abertura circular ideal. Las fotos del experimento muestran dos tiempos de exposición distintos; ambas se tomaron a f/8, así que no permiten comparar el efecto de la difracción al variar el diafragma.
 
 ## Organización
 
@@ -59,3 +56,5 @@ git push -u origin main
 ```
 
 El repositorio guarda el código fuente, la fotografía de demostración y el archivo de bloqueo de dependencias. Las carpetas generadas `node_modules/` y `dist/` están excluidas mediante `.gitignore`.
+
+EXIF a 75 mm e ISO 6400, f/4 a 1/100 s y f/16 a 1/15 s. Contraste de Michelson sobre niveles JPEG en gris (Pillow L). Extremos de medias en ventanas de 25 × 25 centradas al 30 % de altura y entre 46 % y 57 % del ancho sobre la Ó. Diferencia calculada antes de redondear.

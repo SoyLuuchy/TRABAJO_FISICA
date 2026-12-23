@@ -130,8 +130,8 @@ function Efficiency() {
 const DEMO_WIDTH = 128
 const DEMO_HEIGHT = 80
 
-function Bayer() {
-    const [mode, setMode] = useState(0)
+function Bayer({initial=0}:{initial?:number}={}) {
+    const [mode, setMode] = useState(initial)
     const [frames, setFrames] = useState<ImageData[]>([])
     const [failed, setFailed] = useState(false)
     const main = useRef<HTMLCanvasElement>(null)
@@ -195,7 +195,26 @@ function Digitization() {
 }
 
 export default function Sensor({id}:{id:string}) {
-    const screens:Record<string,()=>ReactNode> = {'4.1':Structure,'4.2':EnergyBands,'4.3':Junction,'4.4':Efficiency,'5.1':Bayer,'5.2':Digitization}
+    const screens:Record<string,()=>ReactNode> = {'5.4':()=> <Bayer initial={2}/>,photon:Photon,'4.1':Structure,'4.2':EnergyBands,'4.3':Junction,'4.4':Efficiency,'5.1':Bayer,'5.2':Digitization}
     const Screen = screens[id]
     return Screen ? <section className="sc-lab"><Screen/></section> : null
+}
+
+function Photon(){
+ const [wave,set]=useState(550)
+ const [running,toggle]=useState(true)
+ const energy=photonEnergyEV(wave)
+ return <><svg className="photon" viewBox="0 0 640 248" aria-label="Ondas de igual velocidad. A menor longitud de onda, mayor energía por fotón.">
+ {[wave,650].map((nm,i)=>{
+ const period=nm/5
+ return <g key={i} transform={'translate(0 '+(i*124)+')'}>
+ <text x="12" y="21">{i?'Referencia':'Fotón seleccionado'} · {nm} nm</text>
+ <text x="624" y="21" textAnchor="end" fontWeight="600">{fmt(photonEnergyEV(nm),2)} eV</text>
+ <svg x="12" y="30" width="612" height="59" overflow="hidden">
+ <path d="M0 30H612" stroke="#ccc"/>
+ <path d={Array.from({length:450},(_,j)=>(j?'L':'M')+(j*2-220)+' '+(30-23*Math.sin(j*4*Math.PI/period))).join(' ')} fill="none" stroke={i?'#888':'#151515'} strokeWidth="2.5" style={{'--period':period+'px',animationDuration:period/75+'s',animationPlayState:running?'running':'paused'} as React.CSSProperties} className="waveTravel"/>
+ </svg><path d={'M12 92v10m0-5h'+period+'v-5m0 5v5'} stroke="#333" fill="none"/><text x={22+period} y="102">λ</text></g>})}</svg>
+ <div className="sc-controls"><Slider label="Longitud de onda" value={wave} min={400} max={780} unit="nm" update={set}/><button onClick={()=>toggle(!running)}>{running?'Pausar':'Reanudar'}</button></div>
+ <div className="sc-options">{[400,450,550,650].map(n=><button key={n} aria-pressed={wave===n} onClick={()=>set(n)}>{n} nm</button>)}</div>
+ <div className="sc-metrics"><Metric label="Frecuencia">{fmt(299792.458/wave,1)} THz</Metric><Metric label="Energía por fotón">{fmt(energy,2)} eV</Metric><Metric label="Respecto a 650 nm">{fmt(650/wave,2)} ×</Metric></div></>
 }

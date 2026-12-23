@@ -92,3 +92,23 @@
  .photoPair {gap:16px}
  .partList button {font-size:11px;padding:7px}
 }
+.anatomy g.dimmed {opacity:.22}
+.anatomy g.picked>* {filter:brightness(.15)}
+.anatomy g[role=button]>g {transition:opacity .22s}
+.origin{text-align:center;font-size:1.6vw}
+.origin em{display:block;font:italic 3vw Georgia;margin-bottom:5vh}
+.photon{width:100%;max-height:39vh;font:15px Montserrat}
+@keyframes travel{to{transform:translateX(var(--period))}}
+.waveTravel{animation:travel linear infinite}
+.conclusions>div{gap:1.8vh}
+.conclusions p{font-size:clamp(15px,1.25vw,23px);line-height:1.5}
+.plan,.results{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+.plan{grid-template-columns:auto 1fr 1fr;align-items:center;text-align:center;border-block:1px solid #bbb;padding:2vh 0;margin-bottom:3vh}
+.plan strong{font:400 clamp(20px,2.1vw,38px) Georgia}
+.results{width:min(100%,1040px);margin:auto;font-size:clamp(13px,1.05vw,19px)}
+.results h3{margin:0 0 1vh;font:400 1.4em Georgia}
+.results section>div{display:flex;justify-content:space-between;border-top:1px solid #ccc;padding:.45vh 0}
+.results p{margin:.65em 0;line-height:1.4}
+.rn-experiment .rn-pair{width:min(100%,88vh)}
+@media(max-width:700px){.results,.plan,.conclusions{grid-template-columns:1fr}.app.clean{overflow:auto}.app.clean .lesson{display:flex;flex-direction:column}.app.clean .lesson .simulation>*{max-height:none}}
+.app:not(.clean) .photon{max-height:30vh}.app:not(.clean) .sc-lab:has(.photon){gap:1vh}
